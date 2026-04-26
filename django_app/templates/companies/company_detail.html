@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+{% block title %}{{ company.symbol }} — {{ company.company_name }} | B100 Intelligence{% endblock %}
+
+{% block extra_head %}
+<style>
+  .stat-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:1rem; }
+  .stat-box { background:#f8fafc; border-radius:10px; padding:1rem; border:1px solid #e2e8f0; }
+  .stat-val { font-size:1.4rem; font-weight:800; color:#0f1b2d; }
+  .stat-lbl { font-size:.78rem; color:#64748b; margin-top:.2rem; }
+  .tab-bar  { display:flex; gap:.5rem; margin-bottom:1.25rem; flex-wrap:wrap; }
+  .tab-btn  { padding:.45rem 1rem; border-radius:8px; border:1px solid #e2e8f0; background:#fff; cursor:pointer; font-size:.875rem; font-weight:600; color:#64748b; }
+  .tab-btn.active { background:#1a73e8; color:#fff; border-color:#1a73e8; }
+  .tab-pane { display:none; }
+  .tab-pane.active { display:block; }
+  .chart-wrap { position:relative; height:300px; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Breadcrumb -->
+<div class="text-muted mb-2" style="font-size:.85rem;">
+  <a href="{% url 'companies:home' %}" style="color:#1a73e8; text-decoration:none;">Home</a>
+  › <a href="{% url 'companies:company_list' %}" style="color:#1a73e8; text-decoration:none;">Companies</a>
+  › {{ company.symbol }}
+</div>
+
+<!-- Header Card -->
+<div class="card mb-3" style="display:flex; align-items:flex-start; gap:1.5rem; flex-wrap:wrap;">
+  {% if company.company_logo %}
+  <img src="{{ company.company_logo }}" alt="{{ company.symbol }}"
+       style="width:72px; height:72px; border-radius:12px; object-fit:contain; border:1px solid #e2e8f0; background:#fff; padding:4px;"
+       onerror="this.style.display='none'"/>
+  {% endif %}
+  <div style="flex:1; min-width:220px;">
+    <h1 style="font-size:1.5rem; font-weight:800; margin-bottom:.3rem;">
+      {{ company.company_name }}
+    </h1>
+    <div class="flex gap-1" style="flex-wrap:wrap; margin-bottom:.6rem;">
+      <span class="badge" style="background:#e0f2fe; color:#0369a1;">{{ company.symbol }}</span>
+      {% if company.sector %}
+      <span class="badge" style="background:#f0fdf4; color:#166534;">{{ company.sector.sector_name }}</span>
+      {% endif %}
+      {% if latest_score and latest_score.health_label %}
+      <span class="badge" style="background:{{ latest_score.health_label.color_hex }}22; color:{{ latest_score.health_label.color_hex }};">
+        {{ latest_score.health_label.label_name }}
+      </span>
+      {% endif %}
+    </div>
+    <p class="text-muted" style="max-width:680px; line-height:1.6;">
+      {{ company.about_company|default:"No description available." }}
+    </p>
+    <div style="margin-top:.8rem; display:flex; gap:.75rem; flex-wrap:wrap;">
+      {% if company.nse_url %}<a href="{{ company.nse_url }}" target="_blank" class="btn btn-outline" style="font-size:.8rem;"><i class="fa fa-external-link"></i> NSE</a>{% endif %}
+      {% if company.bse_url %}<a href="{{ company.bse_url }}" target="_blank" class="btn btn-outline" style="font-size:.8rem;"><i class="fa fa-external-link"></i> BSE</a>{% endif %}
+      {% if company.website %}<a href="{{ company.website }}" target="_blank" class="btn btn-outline" style="font-size:.8rem;"><i class="fa fa-globe"></i> Website</a>{% endif %}
+    </div>
+  </div>
+
+  <!-- ML Score Ring -->
+  {% if latest_score %}
+  <div style="text-align:center; flex-shrink:0;">
+    <div class="score-ring" style="background:{{ latest_score.health_label.color_hex|default:'#64748b' }}; margin:0 auto;">
+      {{ latest_score.overall_score|floatformat:0 }}
+    </div>
+    <div class="text-muted" style="font-size:.75rem; margin-top:.4rem;">Health Score</div>
+  </div>
+  {% endif %}
+</div>
+
+<!-- KPI Strip -->
+<div class="stat-grid mb-3">
+  <div class="stat-box"><div class="stat-val">₹{{ company.face_value|default:"—" }}</div><div class="stat-lbl">Face Value</div></div>
+  <div class="stat-box"><div class="stat-val">₹{{ company.book_value|default:"—" }}</div><div class="stat-lbl">Book Value</div></div>
+  <div class="stat-box"><div class="stat-val">{{ company.roce_pct|default:"—" }}%</div><div class="stat-lbl">ROCE</div></div>
+  <div class="stat-box"><div class="stat-val">{{ company.roe_pct|default:"—" }}%</div><div class="stat-lbl">ROE</div></div>
+  {% if latest_score %}
+  <div class="stat-box"><div class="stat-val">{{ latest_score.profitability_score|floatformat:1 }}</div><div class="stat-lbl">Profitability Score</div></div>
+  <div class="stat-box"><div class="stat-val">{{ latest_score.growth_score|floatformat:1 }}</div><div class="stat-lbl">Growth Score</div></div>
+  <div class="stat-box"><div class="stat-val">{{ latest_score.leverage_score|floatformat:1 }}</div><div class="stat-lbl">Leverage Score</div></div>
+  <div class="stat-box"><div class="stat-val">{{ latest_score.cashflow_score|floatformat:1 }}</div><div class="stat-lbl">Cashflow Score</div></div>
+  {% endif %}
+</div>
+
+<!-- Tabs -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('pl')">P&amp;L</button>
+  <button class="tab-btn" onclick="showTab('bs')">Balance Sheet</button>
+  <button class="tab-btn" onclick="showTab('cf')">Cash Flow</button>
+  <button class="tab-btn" onclick="showTab('analysis')">CAGR Analysis</button>
+  <button class="tab-btn" onclick="showTab('insights')">Pros &amp; Cons</button>
+</div>
+
+<!-- P&L Tab -->
+<div id="tab-pl" class="tab-pane active">
+  <div class="card">
+    <h3 style="font-size:1rem; font-weight:700; margin-bottom:1rem;">Profit & Loss (₹ Cr)</h3>
+    <div class="chart-wrap mb-2"><canvas id="chartPL"></canvas></div>
+    <div class="chart-wrap"><canvas id="chartMargins"></canvas></div>
+  </div>
+</div>
+
+<!-- Balance Sheet Tab -->
+<div id="tab-bs" class="tab-pane">
+  <div class="card">
+    <h3 style="font-size:1rem; font-weight:700; margin-bottom:1rem;">Balance Sheet (₹ Cr)</h3>
+    <div class="chart-wrap mb-2"><canvas id="chartBS"></canvas></div>
+    <div class="chart-wrap"><canvas id="chartDE"></canvas></div>
+  </div>
+</div>
+
+<!-- Cash Flow Tab -->
+<div id="tab-cf" class="tab-pane">
+  <div class="card">
+    <h3 style="font-size:1rem; font-weight:700; margin-bottom:1rem;">Cash Flow (₹ Cr)</h3>
+    <div class="chart-wrap"><canvas id="chartCF"></canvas></div>
+  </div>
+</div>
+
+<!-- CAGR Analysis Tab -->
+<div id="tab-analysis" class="tab-pane">
+  <div class="card">
+    <h3 style="font-size:1rem; font-weight:700; margin-bottom:1.25rem;">CAGR Analysis</h3>
+    {% if analysis %}
+    <table>
+      <thead>
+        <tr>
+          <th>Period</th>
+          <th>Sales Growth</th>
+          <th>Profit Growth</th>
+          <th>Stock CAGR</th>
+          <th>ROE</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for period, vals in analysis.items %}
+        <tr>
+          <td><strong>{{ period }}</strong></td>
+          <td class="{% if vals.sales_growth > 0 %}positive{% else %}negative{% endif %}">{{ vals.sales_growth|floatformat:1 }}%</td>
+          <td class="{% if vals.profit_growth > 0 %}positive{% else %}negative{% endif %}">{{ vals.profit_growth|floatformat:1 }}%</td>
+          <td class="{% if vals.stock_cagr > 0 %}positive{% else %}negative{% endif %}">{{ vals.stock_cagr|floatformat:1 }}%</td>
+          <td>{{ vals.roe|floatformat:1 }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted">No analysis data available.</p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Pros & Cons Tab -->
+<div id="tab-insights" class="tab-pane">
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem;">
+    <div class="card" style="border-top:3px solid #16a34a;">
+      <h3 style="color:#16a34a; margin-bottom:1rem;"><i class="fa fa-thumbs-up"></i> Pros</h3>
+      {% if pros %}
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:.6rem;">
+          {% for p in pros %}
+          <li style="display:flex; gap:.5rem;">
+            <i class="fa fa-check-circle" style="color:#16a34a; margin-top:.2rem; flex-shrink:0;"></i>
+            <span>{{ p }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted">No pros listed.</p>
+      {% endif %}
+    </div>
+    <div class="card" style="border-top:3px solid #dc2626;">
+      <h3 style="color:#dc2626; margin-bottom:1rem;"><i class="fa fa-thumbs-down"></i> Cons</h3>
+      {% if cons %}
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:.6rem;">
+          {% for c in cons %}
+          <li style="display:flex; gap:.5rem;">
+            <i class="fa fa-times-circle" style="color:#dc2626; margin-top:.2rem; flex-shrink:0;"></i>
+            <span>{{ c }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted">No cons listed.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  // ── Tab logic ────────────────────────────────────────────────────
+  function showTab(id) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // ── Data from Django context ──────────────────────────────────────
+  const plData  = {{ pl_data|safe }};
+  const bsData  = {{ bs_data|safe }};
+  const cfData  = {{ cf_data|safe }};
+
+  const plLabels  = plData.map(d => d.year);
+  const bsLabels  = bsData.map(d => d.year);
+  const cfLabels  = cfData.map(d => d.year);
+
+  const CHART_OPTS = {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top' } },
+    scales: { x: { grid: { display: false } } }
+  };
+
+  // ── P&L Chart ─────────────────────────────────────────────────────
+  new Chart(document.getElementById('chartPL'), {
+    type: 'bar',
+    data: {
+      labels: plLabels,
+      datasets: [
+        { label: 'Sales',      data: plData.map(d => d.sales),      backgroundColor: '#1a73e8aa', borderRadius: 4 },
+        { label: 'Net Profit', data: plData.map(d => d.net_profit),  backgroundColor: '#00c6a7aa', borderRadius: 4 },
+      ]
+    },
+    options: CHART_OPTS
+  });
+
+  // ── Margins Chart ─────────────────────────────────────────────────
+  new Chart(document.getElementById('chartMargins'), {
+    type: 'line',
+    data: {
+      labels: plLabels,
+      datasets: [
+        { label: 'OPM %', data: plData.map(d => d.opm_pct),  borderColor: '#f59e0b', tension: .3, fill: false },
+        { label: 'NPM %', data: plData.map(d => d.npm_pct),  borderColor: '#8b5cf6', tension: .3, fill: false },
+      ]
+    },
+    options: CHART_OPTS
+  });
+
+  // ── Balance Sheet Chart ───────────────────────────────────────────
+  new Chart(document.getElementById('chartBS'), {
+    type: 'bar',
+    data: {
+      labels: bsLabels,
+      datasets: [
+        { label: 'Total Assets', data: bsData.map(d => d.total_assets), backgroundColor: '#1a73e8aa', borderRadius: 4 },
+        { label: 'Borrowings',   data: bsData.map(d => d.borrowings),   backgroundColor: '#ef4444aa', borderRadius: 4 },
+      ]
+    },
+    options: CHART_OPTS
+  });
+
+  // ── D/E Chart ─────────────────────────────────────────────────────
+  new Chart(document.getElementById('chartDE'), {
+    type: 'line',
+    data: {
+      labels: bsLabels,
+      datasets: [
+        { label: 'Debt / Equity', data: bsData.map(d => d.debt_to_equity), borderColor: '#ef4444', tension: .3, fill: false }
+      ]
+    },
+    options: CHART_OPTS
+  });
+
+  // ── Cash Flow Chart ───────────────────────────────────────────────
+  new Chart(document.getElementById('chartCF'), {
+    type: 'bar',
+    data: {
+      labels: cfLabels,
+      datasets: [
+        { label: 'Operating CF',  data: cfData.map(d => d.operating),      backgroundColor: '#00c6a7aa', borderRadius: 4 },
+        { label: 'Free Cash Flow',data: cfData.map(d => d.free_cash_flow),  backgroundColor: '#1a73e8aa', borderRadius: 4 },
+      ]
+    },
+    options: CHART_OPTS
+  });
+</script>
+{% endblock %}

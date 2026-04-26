@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}B100 Intelligence{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --navy:    #0f1b2d;
+      --blue:    #1a73e8;
+      --accent:  #00c6a7;
+      --surface: #f8f9fb;
+      --border:  #e2e8f0;
+      --text:    #1e293b;
+      --muted:   #64748b;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--surface); color: var(--text); }
+
+    /* ── Nav ── */
+    nav {
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 58px; position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,.3);
+    }
+    .nav-brand { color: #fff; font-size: 1.2rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: .5rem; }
+    .nav-brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: .9rem; transition: color .2s; }
+    .nav-links a:hover { color: #fff; }
+
+    /* ── Container ── */
+    .container { max-width: 1280px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+    /* ── Cards ── */
+    .card {
+      background: #fff; border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+      padding: 1.5rem;
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .5rem 1.1rem; border-radius: 8px;
+      font-size: .875rem; font-weight: 600; cursor: pointer;
+      border: none; text-decoration: none; transition: opacity .2s;
+    }
+    .btn:hover { opacity: .88; }
+    .btn-primary  { background: var(--blue);   color: #fff; }
+    .btn-accent   { background: var(--accent);  color: #fff; }
+    .btn-outline  { background: transparent; border: 1px solid var(--border); color: var(--text); }
+
+    /* ── Badge ── */
+    .badge {
+      display: inline-block; padding: .2rem .65rem;
+      border-radius: 999px; font-size: .75rem; font-weight: 600;
+    }
+
+    /* ── Search bar ── */
+    .search-bar {
+      display: flex; gap: .75rem; margin-bottom: 1.5rem; flex-wrap: wrap;
+    }
+    .search-bar input, .search-bar select {
+      padding: .55rem 1rem; border: 1px solid var(--border);
+      border-radius: 8px; font-size: .9rem; outline: none;
+      background: #fff;
+    }
+    .search-bar input:focus, .search-bar select:focus { border-color: var(--blue); }
+
+    /* ── Table ── */
+    table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+    th { background: var(--navy); color: #fff; padding: .75rem 1rem; text-align: left; font-weight: 600; }
+    td { padding: .7rem 1rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:hover td { background: #f1f5f9; }
+
+    /* ── Grid ── */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+
+    /* ── KPI box ── */
+    .kpi { text-align: center; }
+    .kpi-value { font-size: 1.8rem; font-weight: 700; color: var(--blue); }
+    .kpi-label { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
+
+    /* ── Score ring ── */
+    .score-ring {
+      width: 90px; height: 90px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; font-weight: 800; color: #fff; flex-shrink: 0;
+    }
+
+    /* ── Utility ── */
+    .flex { display: flex; align-items: center; }
+    .gap-1 { gap: .5rem; }
+    .gap-2 { gap: 1rem; }
+    .mb-1 { margin-bottom: .5rem; }
+    .mb-2 { margin-bottom: 1rem; }
+    .mb-3 { margin-bottom: 1.5rem; }
+    .text-muted { color: var(--muted); font-size: .85rem; }
+    .text-right { text-align: right; }
+    .positive { color: #16a34a; font-weight: 600; }
+    .negative { color: #dc2626; font-weight: 600; }
+
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: .8rem; border-top: 1px solid var(--border); margin-top: 3rem; }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="{% url 'companies:home' %}">
+    <i class="fa fa-chart-line"></i> B100<span>Intelligence</span>
+  </a>
+  <div class="nav-links">
+    <a href="{% url 'companies:company_list' %}"><i class="fa fa-building"></i> Companies</a>
+    <a href="{% url 'companies:sector_list' %}"><i class="fa fa-layer-group"></i> Sectors</a>
+    <a href="/api/docs/" target="_blank"><i class="fa fa-code"></i> API Docs</a>
+  </div>
+</nav>
+
+<div class="container">
+  {% block content %}{% endblock %}
+</div>
+
+<footer>
+  &copy; 2026 B100 Intelligence — Nifty 100 Financial Analytics Platform
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

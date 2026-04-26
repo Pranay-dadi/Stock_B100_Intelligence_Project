@@ -1,0 +1,94 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: b100_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-b100intel}
+      POSTGRES_USER: ${DB_USER:-b100user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-b100pass}
+    ports:
+      - "5431:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./warehouse/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-b100user} -d ${DB_NAME:-b100intel}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: b100_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  django:
+    build:
+      context: .
+      dockerfile: django_app/Dockerfile
+    container_name: b100_django
+    restart: unless-stopped
+    env_file: ./config/.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./django_app:/app
+      - static_files:/app/staticfiles
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py collectstatic --noinput &&
+             python manage.py runserver 0.0.0.0:8000"
+
+  celery_worker:
+    build:
+      context: .
+      dockerfile: django_app/Dockerfile
+    container_name: b100_celery_worker
+    restart: unless-stopped
+    env_file: ./config/.env
+    volumes:
+      - ./django_app:/app
+      - ./data:/data
+      - ./etl:/etl
+      - ./ml:/ml
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: celery -A b100intel worker --loglevel=info --concurrency=4
+
+  celery_beat:
+    build:
+      context: .
+      dockerfile: django_app/Dockerfile
+    container_name: b100_celery_beat
+    restart: unless-stopped
+    env_file: ./config/.env
+    volumes:
+      - ./django_app:/app
+    depends_on:
+      - celery_worker
+    command: celery -A b100intel beat --loglevel=info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+
+volumes:
+  postgres_data:
+  redis_data:
+  static_files:

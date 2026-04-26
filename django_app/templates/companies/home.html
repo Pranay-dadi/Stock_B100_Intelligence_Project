@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}B100 Intelligence — Nifty 100 Analytics{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<div class="card mb-3" style="background: linear-gradient(135deg,#0f1b2d 0%,#1a3a5c 100%); color:#fff; border:none;">
+  <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.5rem;">
+    <div>
+      <h1 style="font-size:2rem; font-weight:800; margin-bottom:.5rem;">
+        Nifty 100 Financial Intelligence
+      </h1>
+      <p style="color:#94a3b8; max-width:560px;">
+        12 years of financial data across India's top 100 listed companies.
+        Powered by a star-schema data warehouse, ML health scores, and live ETL pipelines.
+      </p>
+      <div style="margin-top:1.2rem; display:flex; gap:.75rem; flex-wrap:wrap;">
+        <a class="btn btn-accent" href="{% url 'companies:company_list' %}">
+          <i class="fa fa-building"></i> Browse Companies
+        </a>
+        <a class="btn btn-outline" href="/api/docs/" target="_blank" style="color:#fff; border-color:#475569;">
+          <i class="fa fa-code"></i> API Docs
+        </a>
+      </div>
+    </div>
+    <div class="grid-4" style="min-width:320px;">
+      <div class="kpi" style="background:rgba(255,255,255,.07); border-radius:10px; padding:1rem;">
+        <div class="kpi-value" style="color:#00c6a7;">100</div>
+        <div class="kpi-label" style="color:#94a3b8;">Companies</div>
+      </div>
+      <div class="kpi" style="background:rgba(255,255,255,.07); border-radius:10px; padding:1rem;">
+        <div class="kpi-value" style="color:#00c6a7;">12+</div>
+        <div class="kpi-label" style="color:#94a3b8;">Years Data</div>
+      </div>
+      <div class="kpi" style="background:rgba(255,255,255,.07); border-radius:10px; padding:1rem;">
+        <div class="kpi-value" style="color:#00c6a7;">7</div>
+        <div class="kpi-label" style="color:#94a3b8;">Dashboards</div>
+      </div>
+      <div class="kpi" style="background:rgba(255,255,255,.07); border-radius:10px; padding:1rem;">
+        <div class="kpi-value" style="color:#00c6a7;">REST</div>
+        <div class="kpi-label" style="color:#94a3b8;">API Ready</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sector overview -->
+<h2 style="font-size:1.2rem; font-weight:700; margin-bottom:1rem;">
+  <i class="fa fa-layer-group" style="color:#1a73e8;"></i> Sectors
+</h2>
+<div class="grid-4 mb-3">
+  {% for sector in sectors %}
+  <a href="{% url 'companies:company_list' %}?sector={{ sector.sector_code }}"
+     style="text-decoration:none;">
+    <div class="card" style="transition:box-shadow .2s; cursor:pointer;" onmouseover="this.style.boxShadow='0 4px 16px rgba(26,115,232,.2)'" onmouseout="this.style.boxShadow=''">
+      <div style="font-weight:700; color:#0f1b2d;">{{ sector.sector_name }}</div>
+      <div class="text-muted">{{ sector.sector_code }}</div>
+    </div>
+  </a>
+  {% empty %}
+    <p class="text-muted">No sectors loaded yet. Run the ETL pipeline first.</p>
+  {% endfor %}
+</div>
+
+<!-- Top companies by health score -->
+<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
+  <h2 style="font-size:1.2rem; font-weight:700;">
+    <i class="fa fa-trophy" style="color:#f59e0b;"></i> Top Companies by Health Score
+  </h2>
+  <a href="{% url 'companies:company_list' %}" class="btn btn-outline" style="font-size:.8rem;">
+    View All <i class="fa fa-arrow-right"></i>
+  </a>
+</div>
+
+<div class="card">
+  {% if top_companies %}
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Company</th>
+        <th>Sector</th>
+        <th>Score</th>
+        <th>Label</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for co in top_companies %}
+      <tr>
+        <td style="color:#94a3b8; font-weight:600;">{{ forloop.counter }}</td>
+        <td>
+          <div style="font-weight:700;">{{ co.company_name }}</div>
+          <div class="text-muted">{{ co.symbol }}</div>
+        </td>
+        <td><span class="text-muted">{{ co.sector_name }}</span></td>
+        <td>
+          <div style="display:flex; align-items:center; gap:.5rem;">
+            <div style="width:120px; height:8px; background:#e2e8f0; border-radius:4px; overflow:hidden;">
+              <div style="height:100%; width:{{ co.overall_score }}%; background:{{ co.health_color }};"></div>
+            </div>
+            <span style="font-weight:700;">{{ co.overall_score|floatformat:1 }}</span>
+          </div>
+        </td>
+        <td>
+          <span class="badge" style="background:{{ co.health_color }}20; color:{{ co.health_color }};">
+            {{ co.health_label }}
+          </span>
+        </td>
+        <td>
+          <a href="{% url 'companies:company_detail' co.symbol %}" class="btn btn-primary" style="padding:.3rem .8rem; font-size:.8rem;">
+            View
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div style="text-align:center; padding:3rem; color:#94a3b8;">
+    <i class="fa fa-database" style="font-size:3rem; margin-bottom:1rem; display:block;"></i>
+    <p>No data loaded yet.</p>
+    <p style="font-size:.85rem; margin-top:.5rem;">Run <code>python etl/01_extract_from_excel.py</code> to get started.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

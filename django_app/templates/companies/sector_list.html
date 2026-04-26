@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Sectors — B100 Intelligence{% endblock %}
+
+{% block content %}
+<h1 style="font-size:1.4rem; font-weight:800; margin-bottom:1.25rem;">
+  <i class="fa fa-layer-group" style="color:#1a73e8;"></i> Sectors
+</h1>
+
+<div class="grid-3">
+  {% for item in sector_data %}
+  <a href="{% url 'companies:company_list' %}?sector={{ item.sector.sector_code }}" style="text-decoration:none;">
+    <div class="card" style="cursor:pointer; transition:box-shadow .2s;"
+         onmouseover="this.style.boxShadow='0 4px 16px rgba(26,115,232,.2)'"
+         onmouseout="this.style.boxShadow=''">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div style="font-size:1rem; font-weight:700; color:#0f1b2d;">{{ item.sector.sector_name }}</div>
+          <div class="text-muted" style="font-size:.8rem; margin-top:.25rem;">{{ item.sector.sector_code }}</div>
+        </div>
+        <div style="font-size:1.5rem; font-weight:800; color:#1a73e8;">{{ item.count }}</div>
+      </div>
+    </div>
+  </a>
+  {% empty %}
+  <p class="text-muted">No sectors loaded. Run the ETL pipeline first.</p>
+  {% endfor %}
+</div>
+{% endblock %}

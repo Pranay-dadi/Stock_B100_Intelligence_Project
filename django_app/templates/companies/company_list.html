@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Companies — B100 Intelligence{% endblock %}
+
+{% block content %}
+<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; flex-wrap:wrap; gap:1rem;">
+  <h1 style="font-size:1.4rem; font-weight:800;">
+    <i class="fa fa-building" style="color:#1a73e8;"></i> Nifty 100 Companies
+  </h1>
+  <span class="text-muted">{{ companies.count }} companies</span>
+</div>
+
+<!-- Filters -->
+<form method="get">
+  <div class="search-bar mb-3">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search company or symbol…" style="width:260px;"/>
+    <select name="sector">
+      <option value="">All Sectors</option>
+      {% for s in sectors %}
+      <option value="{{ s.sector_code }}" {% if selected_sector == s.sector_code %}selected{% endif %}>
+        {{ s.sector_name }}
+      </option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-primary">
+      <i class="fa fa-search"></i> Filter
+    </button>
+    {% if query or selected_sector %}
+    <a href="{% url 'companies:company_list' %}" class="btn btn-outline">
+      <i class="fa fa-times"></i> Clear
+    </a>
+    {% endif %}
+  </div>
+</form>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>Symbol</th>
+        <th>Company</th>
+        <th>Sector</th>
+        <th class="text-right">Face Value</th>
+        <th class="text-right">Book Value</th>
+        <th class="text-right">ROCE %</th>
+        <th class="text-right">ROE %</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for co in companies %}
+      <tr>
+        <td><span class="badge" style="background:#e0f2fe; color:#0369a1; font-size:.8rem;">{{ co.symbol }}</span></td>
+        <td style="font-weight:600;">{{ co.company_name }}</td>
+        <td><span class="text-muted">{{ co.sector.sector_name|default:"—" }}</span></td>
+        <td class="text-right">₹{{ co.face_value|default:"—" }}</td>
+        <td class="text-right">₹{{ co.book_value|default:"—" }}</td>
+        <td class="text-right {% if co.roce_pct and co.roce_pct > 15 %}positive{% endif %}">
+          {{ co.roce_pct|default:"—" }}{% if co.roce_pct %}%{% endif %}
+        </td>
+        <td class="text-right {% if co.roe_pct and co.roe_pct > 15 %}positive{% endif %}">
+          {{ co.roe_pct|default:"—" }}{% if co.roe_pct %}%{% endif %}
+        </td>
+        <td>
+          <a href="{% url 'companies:company_detail' co.symbol %}" class="btn btn-primary" style="padding:.3rem .8rem; font-size:.8rem;">
+            View →
+          </a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="8" style="text-align:center; padding:2rem; color:#94a3b8;">
+          No companies found. Try a different filter.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
