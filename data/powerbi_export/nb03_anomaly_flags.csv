@@ -1,0 +1,87 @@
+symbol,company_name,fiscal_year,metric,value,z_score,method
+ADANIENT,Adani Enterprises Ltd,2023,sales,127540.0,2.5588731780417007,Z-Score
+ADANIPOWER,Adani Power Ltd,2024,net_profit,20829.0,2.706288656702192,Z-Score
+ADANIPOWER,Adani Power Ltd,2024,operating_profit,18228.0,2.6314862945831083,Z-Score
+AXISBANK,Axis Bank Ltd,2024,net_profit,24861.0,2.8057243234684575,Z-Score
+BAJAJ-AUTO,Bajaj Auto Ltd,2024,operating_profit,8765.0,2.814142181014344,Z-Score
+BAJAJHLDNG,Bajaj Holdings & Investment Ltd,2024,sales,1702.0,3.1297419451501436,Z-Score
+BAJAJHLDNG,Bajaj Holdings & Investment Ltd,2024,net_profit,7365.0,2.6796692312736448,Z-Score
+BAJAJHLDNG,Bajaj Holdings & Investment Ltd,2024,operating_profit,1562.0,3.20971970981345,Z-Score
+BHARTIARTL,Bharti Airtel Ltd,2020,net_profit,-30664.0,2.8392572535032072,Z-Score
+BHEL,Bharat Heavy Electricals Limited,2013,net_profit,6693.0,2.5596741534843295,Z-Score
+BHEL,Bharat Heavy Electricals Limited,2013,operating_profit,9483.0,2.6471388475043653,Z-Score
+BPCL,Bharat Petroleum Corporation Ltd,2024,net_profit,26859.0,2.600345630767615,Z-Score
+BPCL,Bharat Petroleum Corporation Ltd,2024,operating_profit,44082.0,3.001586586377362,Z-Score
+CIPLA,Cipla Ltd,2024,net_profit,4154.0,2.589670652939522,Z-Score
+DIVISLAB,Divis Laboratories Ltd,2022,net_profit,2960.0,2.5268002802286644,Z-Score
+DLF,DLF Ltd,2018,net_profit,4477.0,2.5310221875615073,Z-Score
+DRREDDY,Dr Reddys Laboratories Ltd,2024,net_profit,5578.0,2.52078531332653,Z-Score
+DRREDDY,Dr Reddys Laboratories Ltd,2024,operating_profit,7933.0,2.537009516216028,Z-Score
+GODREJCP,Godrej Consumer Products Ltd,2024,net_profit,-561.0,2.550322884443806,Z-Score
+HDFCBANK,HDFC Bank Ltd,2024,sales,283649.0,2.6489705851750154,Z-Score
+HDFCBANK,HDFC Bank Ltd,2024,operating_profit,174196.0,3.0485106130368402,Z-Score
+JSWENERGY,JSW Energy Ltd,2024,operating_profit,5382.0,2.8127732218190893,Z-Score
+JSWSTEEL,JSW Steel Ltd,2022,net_profit,20938.0,2.8030685315071633,Z-Score
+MARUTI,Maruti Suzuki India Ltd,2024,net_profit,13488.0,2.5024111667887206,Z-Score
+NAUKRI,Info Edge (India) Ltd,2022,net_profit,12882.0,3.2913670449252663,Z-Score
+TATAMOTORS,Tata Motors Ltd,2024,sales,437928.0,2.61924546958447,Z-Score
+TATAMOTORS,Tata Motors Ltd,2024,operating_profit,59538.0,2.6866577578894786,Z-Score
+TATASTEEL,Tata Steel Ltd,2022,net_profit,41749.0,2.7873327425631245,Z-Score
+TATASTEEL,Tata Steel Ltd,2022,operating_profit,63490.0,2.5741025525858294,Z-Score
+TRENT,Trent Ltd,2024,sales,12375.0,2.753143543443056,Z-Score
+TRENT,Trent Ltd,2024,net_profit,1477.0,3.153662827395303,Z-Score
+TRENT,Trent Ltd,2024,operating_profit,1971.0,2.7656469502768917,Z-Score
+TVSMOTOR,TVS Motor Company Ltd,2024,net_profit,1779.0,2.5156251303810575,Z-Score
+COALINDIA,,2019,multivariate,,-0.5881307268247307,IsolationForest
+COALINDIA,,2022,multivariate,,-0.6045815446688267,IsolationForest
+COALINDIA,,2023,multivariate,,-0.681346393079194,IsolationForest
+COALINDIA,,2024,multivariate,,-0.697465013335517,IsolationForest
+HDFCBANK,,2021,multivariate,,-0.5886601525206476,IsolationForest
+HDFCBANK,,2022,multivariate,,-0.6367196672587283,IsolationForest
+HDFCBANK,,2023,multivariate,,-0.6702107697756869,IsolationForest
+HDFCBANK,,2024,multivariate,,-0.7797473820553592,IsolationForest
+HINDALCO,,2019,multivariate,,-0.6025131581124549,IsolationForest
+HINDALCO,,2020,multivariate,,-0.5883891534906708,IsolationForest
+HINDALCO,,2021,multivariate,,-0.6199688096795639,IsolationForest
+HINDALCO,,2022,multivariate,,-0.6909504525129216,IsolationForest
+HINDALCO,,2023,multivariate,,-0.6945616347885722,IsolationForest
+HINDALCO,,2024,multivariate,,-0.6945616347885722,IsolationForest
+ICICIBANK,,2017,multivariate,,-0.6190510625982337,IsolationForest
+ICICIBANK,,2018,multivariate,,-0.6478754976021355,IsolationForest
+ICICIBANK,,2019,multivariate,,-0.6747339873740507,IsolationForest
+ICICIBANK,,2020,multivariate,,-0.6631500668357785,IsolationForest
+ICICIBANK,,2021,multivariate,,-0.6835373808953445,IsolationForest
+ICICIBANK,,2022,multivariate,,-0.6453378837785615,IsolationForest
+ICICIBANK,,2023,multivariate,,-0.6517916408232328,IsolationForest
+ICICIBANK,,2024,multivariate,,-0.6778330316375724,IsolationForest
+IOC,,2022,multivariate,,-0.6119940660522233,IsolationForest
+IOC,,2023,multivariate,,-0.6275933099071818,IsolationForest
+IOC,,2024,multivariate,,-0.6870593071235123,IsolationForest
+LICI,,2020,multivariate,,-0.6004273213538313,IsolationForest
+LICI,,2021,multivariate,,-0.6010016934914869,IsolationForest
+LICI,,2022,multivariate,,-0.6049893030237999,IsolationForest
+LICI,,2023,multivariate,,-0.6645973093493424,IsolationForest
+LICI,,2024,multivariate,,-0.6843958567175658,IsolationForest
+ONGC,,2019,multivariate,,-0.5924233070196585,IsolationForest
+ONGC,,2022,multivariate,,-0.6578188474960855,IsolationForest
+ONGC,,2023,multivariate,,-0.6341517221063302,IsolationForest
+ONGC,,2024,multivariate,,-0.7062829119033015,IsolationForest
+RELIANCE,,2018,multivariate,,-0.5964524465592314,IsolationForest
+RELIANCE,,2019,multivariate,,-0.6569341521036203,IsolationForest
+RELIANCE,,2020,multivariate,,-0.6644004270790307,IsolationForest
+RELIANCE,,2021,multivariate,,-0.6586817932995014,IsolationForest
+RELIANCE,,2022,multivariate,,-0.7346730477152733,IsolationForest
+RELIANCE,,2023,multivariate,,-0.7650340774540587,IsolationForest
+RELIANCE,,2024,multivariate,,-0.7697067940343865,IsolationForest
+SBIN,,2017,multivariate,,-0.5953020156219441,IsolationForest
+SBIN,,2018,multivariate,,-0.6390100053654145,IsolationForest
+SBIN,,2019,multivariate,,-0.5947733654442655,IsolationForest
+SBIN,,2020,multivariate,,-0.6545544172613633,IsolationForest
+SBIN,,2021,multivariate,,-0.6681955657252122,IsolationForest
+SBIN,,2022,multivariate,,-0.6931047659562212,IsolationForest
+SBIN,,2023,multivariate,,-0.6858049689384206,IsolationForest
+SBIN,,2024,multivariate,,-0.7351433082090477,IsolationForest
+TATAMOTORS,,2024,multivariate,,-0.5812122243576977,IsolationForest
+TATASTEEL,,2022,multivariate,,-0.5919433443269345,IsolationForest
+TCS,,2023,multivariate,,-0.5769767247668914,IsolationForest
+TCS,,2024,multivariate,,-0.6071203978690344,IsolationForest

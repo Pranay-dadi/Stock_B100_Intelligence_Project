@@ -1,0 +1,205 @@
+id,symbol,is_pro,category,insight_text,source,confidence,generated_at
+457,CIPLA,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+458,CIPLA,t,Profitability,Improving operating margins consistently for 3 years,ML,0.900,2026-05-19 05:00:09.39854+00
+459,ADANIENT,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+460,ADANIENT,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+461,ADANIGREEN,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+462,ADANIGREEN,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+463,ADANIGREEN,f,Debt Service,Low interest coverage ratio — debt repayment risk,ML,0.900,2026-05-19 05:00:09.39854+00
+464,ADANIPORTS,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+465,ABB,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+466,ABB,t,Dividend,Company has been maintaining a healthy dividend payout of 78.8%,ML,0.900,2026-05-19 05:00:09.39854+00
+467,ABB,t,Profitability,Improving operating margins consistently for 3 years,ML,0.900,2026-05-19 05:00:09.39854+00
+468,ABB,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+469,ADANIENSOL,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+470,ADANIENSOL,f,Profitability,Operating margins have been declining for three consecutive years,ML,0.900,2026-05-19 05:00:09.39854+00
+471,ADANIENSOL,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+472,ADANIPOWER,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+473,AMBUJACEM,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+474,AMBUJACEM,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+475,APOLLOHOSP,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+476,ASIANPAINT,t,Dividend,Company has been maintaining a healthy dividend payout of 55.4%,ML,0.900,2026-05-19 05:00:09.39854+00
+477,AXISBANK,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+478,AXISBANK,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+479,AXISBANK,f,Debt Service,Low interest coverage ratio — debt repayment risk,ML,0.900,2026-05-19 05:00:09.39854+00
+480,BAJAJ-AUTO,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+481,BAJAJ-AUTO,f,Leverage,Borrowings have increased significantly in the recent year,ML,0.900,2026-05-19 05:00:09.39854+00
+482,BAJAJFINSV,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+483,BAJAJFINSV,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+484,BAJAJHLDNG,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+485,BAJAJHLDNG,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+486,BAJFINANCE,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+487,BAJFINANCE,t,Profitability,Improving operating margins consistently for 3 years,ML,0.900,2026-05-19 05:00:09.39854+00
+488,BAJFINANCE,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+489,BANKBARODA,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+490,BANKBARODA,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+491,BANKBARODA,f,Debt Service,Low interest coverage ratio — debt repayment risk,ML,0.900,2026-05-19 05:00:09.39854+00
+492,BEL,t,Dividend,Company has been maintaining a healthy dividend payout of 42.6%,ML,0.900,2026-05-19 05:00:09.39854+00
+493,BHARTIARTL,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+494,BHARTIARTL,t,Profitability,Improving operating margins consistently for 3 years,ML,0.900,2026-05-19 05:00:09.39854+00
+495,BHARTIARTL,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+496,BHEL,f,Leverage,Borrowings have increased significantly in the recent year,ML,0.900,2026-05-19 05:00:09.39854+00
+497,BHEL,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+498,BHEL,f,Debt Service,Low interest coverage ratio — debt repayment risk,ML,0.900,2026-05-19 05:00:09.39854+00
+499,BOSCHLTD,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+500,BOSCHLTD,t,Dividend,Company has been maintaining a healthy dividend payout of 62.4%,ML,0.900,2026-05-19 05:00:09.39854+00
+501,BOSCHLTD,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+502,BPCL,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+503,BRITANNIA,t,Dividend,Company has been maintaining a healthy dividend payout of 102.2%,ML,0.900,2026-05-19 05:00:09.39854+00
+504,CANBK,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+505,CANBK,t,Profitability,Improving operating margins consistently for 3 years,ML,0.900,2026-05-19 05:00:09.39854+00
+506,CANBK,f,Debt Service,Low interest coverage ratio — debt repayment risk,ML,0.900,2026-05-19 05:00:09.39854+00
+507,CHOLAFIN,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+508,CHOLAFIN,t,Profitability,Improving operating margins consistently for 3 years,ML,0.900,2026-05-19 05:00:09.39854+00
+509,CHOLAFIN,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+510,COALINDIA,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+511,COALINDIA,t,Dividend,Company has been maintaining a healthy dividend payout of 54.2%,ML,0.900,2026-05-19 05:00:09.39854+00
+512,COALINDIA,t,Profitability,Improving operating margins consistently for 3 years,ML,0.900,2026-05-19 05:00:09.39854+00
+513,COALINDIA,f,Leverage,Borrowings have increased significantly in the recent year,ML,0.900,2026-05-19 05:00:09.39854+00
+514,COALINDIA,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+515,DABUR,t,Dividend,Company has been maintaining a healthy dividend payout of 49.4%,ML,0.900,2026-05-19 05:00:09.39854+00
+516,DIVISLAB,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+517,DMART,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+518,DRREDDY,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+519,EICHERMOT,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+520,EICHERMOT,t,Profitability,Improving operating margins consistently for 3 years,ML,0.900,2026-05-19 05:00:09.39854+00
+73,HDFCBANK,t,,Company is expected to give good quarter,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+74,HDFCBANK,f,,Stock is trading at 2.76 times its book value,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+75,HDFCBANK,t,,Company has delivered good profit growth of 23.4% CAGR over last 5 years,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+76,HDFCBANK,f,,Company has low interest coverage ratio.,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+77,HDFCBANK,t,,Company has been maintaining a healthy dividend payout of 22.9%,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+78,HDFCBANK,f,,"Contingent liabilities of Rs.24,09,821 Cr.",MANUAL,1.000,2026-04-24 11:24:35.43438+00
+79,HDFCBANK,t,,Company's median sales growth is 16.4% of last 10 years,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+80,HDFCBANK,f,,"Earnings include an other income of Rs.1,55,870 Cr.",MANUAL,1.000,2026-04-24 11:24:35.43438+00
+81,SBILIFE,t,,Company is almost debt free.,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+82,SBILIFE,f,,Stock is trading at 9.11 times its book value,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+83,SBILIFE,t,,Company is expected to give good quarter,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+84,SBILIFE,f,,Tax rate seems low,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+85,SBILIFE,f,,Company has a low return on equity of 12.9% over last 3 years.,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+86,SBILIFE,f,,"Earnings include an other income of Rs.1,657 Cr.",MANUAL,1.000,2026-04-24 11:24:35.43438+00
+87,SBILIFE,f,,Dividend payout has been low at 14.0% of profits over last 3 years,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+88,INFY,t,,Company has a good return on equity (ROE) track record: 3 Years ROE 30.9%,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+89,INFY,f,,Stock is trading at 9.03 times its book value,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+90,INFY,t,,Company has been maintaining a healthy dividend payout of 63.3%,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+91,INFY,f,,Promoter holding is low: 14.4%,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+92,TCS,t,,Company is almost debt free.,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+93,TCS,f,,Stock is trading at 15.2 times its book value,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+94,TCS,t,,Company has a good return on equity (ROE) track record: 3 Years ROE 47.4%,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+95,TCS,f,,The company has delivered a poor sales growth of 10.5% over past five years.,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+96,TCS,t,,Company has been maintaining a healthy dividend payout of 66.2%,MANUAL,1.000,2026-04-24 11:24:35.43438+00
+521,GAIL,t,Dividend,Company has been maintaining a healthy dividend payout of 39.8%,ML,0.900,2026-05-19 05:00:09.39854+00
+522,GODREJCP,f,Leverage,Borrowings have increased significantly in the recent year,ML,0.900,2026-05-19 05:00:09.39854+00
+523,GRASIM,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+524,GRASIM,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+525,HAL,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+526,HAL,f,Leverage,Borrowings have increased significantly in the recent year,ML,0.900,2026-05-19 05:00:09.39854+00
+527,HAVELLS,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+528,HAVELLS,t,Dividend,Company has been maintaining a healthy dividend payout of 40.0%,ML,0.900,2026-05-19 05:00:09.39854+00
+529,HCLTECH,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+530,HCLTECH,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+531,HDFCBANK,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+532,HDFCBANK,t,Growth,Strong long-term revenue growth of 21.0% CAGR over 10 years,ML,0.900,2026-05-19 05:00:09.39854+00
+533,HDFCBANK,t,Growth,Profit growth accelerated significantly at 26.0% CAGR,ML,0.900,2026-05-19 05:00:09.39854+00
+534,HDFCBANK,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+535,HDFCBANK,f,Debt Service,Low interest coverage ratio — debt repayment risk,ML,0.900,2026-05-19 05:00:09.39854+00
+536,HDFCLIFE,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+537,HDFCLIFE,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+538,HEROMOTOCO,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+539,HEROMOTOCO,t,Dividend,Company has been maintaining a healthy dividend payout of 69.8%,ML,0.900,2026-05-19 05:00:09.39854+00
+540,HINDALCO,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+541,HINDUNILVR,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+542,HINDUNILVR,t,Dividend,Company has been maintaining a healthy dividend payout of 95.2%,ML,0.900,2026-05-19 05:00:09.39854+00
+543,HINDUNILVR,t,Profitability,Improving operating margins consistently for 3 years,ML,0.900,2026-05-19 05:00:09.39854+00
+544,ICICIBANK,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+545,ICICIBANK,t,Profitability,Improving operating margins consistently for 3 years,ML,0.900,2026-05-19 05:00:09.39854+00
+546,ICICIBANK,f,Debt Service,Low interest coverage ratio — debt repayment risk,ML,0.900,2026-05-19 05:00:09.39854+00
+547,ICICIGI,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+548,ICICIPRULI,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+549,INDIGO,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+550,INDIGO,t,Profitability,Improving operating margins consistently for 3 years,ML,0.900,2026-05-19 05:00:09.39854+00
+551,INDIGO,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+552,INDUSINDBK,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+553,INDUSINDBK,t,Profitability,Improving operating margins consistently for 3 years,ML,0.900,2026-05-19 05:00:09.39854+00
+554,INDUSINDBK,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+555,INDUSINDBK,f,Debt Service,Low interest coverage ratio — debt repayment risk,ML,0.900,2026-05-19 05:00:09.39854+00
+556,INFY,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+557,INFY,t,Returns,Company has a good return on equity (ROE) track record: 3 Years ROE 32.0%,ML,0.900,2026-05-19 05:00:09.39854+00
+558,IOC,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+559,IRCTC,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+560,IRCTC,t,Dividend,Company has been maintaining a healthy dividend payout of 43.0%,ML,0.900,2026-05-19 05:00:09.39854+00
+561,IRFC,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+562,IRFC,f,Debt Service,Low interest coverage ratio — debt repayment risk,ML,0.900,2026-05-19 05:00:09.39854+00
+563,ITC,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+564,ITC,t,Dividend,Company has been maintaining a healthy dividend payout of 92.0%,ML,0.900,2026-05-19 05:00:09.39854+00
+565,JINDALSTEL,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+566,JIOFIN,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+567,JIOFIN,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+568,JSWENERGY,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+569,JSWENERGY,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+570,JSWSTEEL,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+571,KOTAKBANK,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+572,KOTAKBANK,f,Debt Service,Low interest coverage ratio — debt repayment risk,ML,0.900,2026-05-19 05:00:09.39854+00
+573,LICI,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+574,LICI,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+575,LODHA,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+576,LT,f,Profitability,Operating margins have been declining for three consecutive years,ML,0.900,2026-05-19 05:00:09.39854+00
+577,LT,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+578,LTIM,t,Dividend,Company has been maintaining a healthy dividend payout of 38.2%,ML,0.900,2026-05-19 05:00:09.39854+00
+579,M&M,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+580,M&M,t,Profitability,Improving operating margins consistently for 3 years,ML,0.900,2026-05-19 05:00:09.39854+00
+581,M&M,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+582,MARUTI,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+583,MOTHERSON,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+584,NAUKRI,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+585,NAUKRI,f,Leverage,Borrowings have increased significantly in the recent year,ML,0.900,2026-05-19 05:00:09.39854+00
+586,NESTLEIND,t,Dividend,Company has been maintaining a healthy dividend payout of 81.6%,ML,0.900,2026-05-19 05:00:09.39854+00
+587,NESTLEIND,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+588,NHPC,t,Dividend,Company has been maintaining a healthy dividend payout of 50.8%,ML,0.900,2026-05-19 05:00:09.39854+00
+589,NHPC,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+590,NTPC,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+591,ONGC,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+592,PFC,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+593,PFC,t,Profitability,Improving operating margins consistently for 3 years,ML,0.900,2026-05-19 05:00:09.39854+00
+594,PFC,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+595,PFC,f,Debt Service,Low interest coverage ratio — debt repayment risk,ML,0.900,2026-05-19 05:00:09.39854+00
+596,PIDILITIND,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+597,PIDILITIND,t,Dividend,Company has been maintaining a healthy dividend payout of 40.6%,ML,0.900,2026-05-19 05:00:09.39854+00
+598,PNB,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+599,PNB,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+600,POWERGRID,t,Dividend,Company has been maintaining a healthy dividend payout of 58.8%,ML,0.900,2026-05-19 05:00:09.39854+00
+601,POWERGRID,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+602,RECLTD,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+603,RECLTD,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+604,RECLTD,f,Debt Service,Low interest coverage ratio — debt repayment risk,ML,0.900,2026-05-19 05:00:09.39854+00
+605,RELIANCE,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+606,SBILIFE,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+607,SBILIFE,t,Growth,Strong long-term revenue growth of 23.0% CAGR over 10 years,ML,0.900,2026-05-19 05:00:09.39854+00
+608,SBILIFE,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+609,SBIN,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+610,SBIN,f,Debt Service,Low interest coverage ratio — debt repayment risk,ML,0.900,2026-05-19 05:00:09.39854+00
+611,SHREECEM,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+612,SHREECEM,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+613,SHRIRAMFIN,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+614,SHRIRAMFIN,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+615,SHRIRAMFIN,f,Debt Service,Low interest coverage ratio — debt repayment risk,ML,0.900,2026-05-19 05:00:09.39854+00
+616,SUNPHARMA,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+617,TATACONSUM,t,Dividend,Company has been maintaining a healthy dividend payout of 57.4%,ML,0.900,2026-05-19 05:00:09.39854+00
+618,TATACONSUM,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+619,TATACONSUM,f,Leverage,Borrowings have increased significantly in the recent year,ML,0.900,2026-05-19 05:00:09.39854+00
+620,TATAMOTORS,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+621,TATAPOWER,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+622,TATAPOWER,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+623,TATASTEEL,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+624,TCS,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+625,TCS,t,Returns,Company has a good return on equity (ROE) track record: 3 Years ROE 52.0%,ML,0.900,2026-05-19 05:00:09.39854+00
+626,TCS,t,Dividend,Company has been maintaining a healthy dividend payout of 65.4%,ML,0.900,2026-05-19 05:00:09.39854+00
+627,TECHM,t,Leverage,Company is almost debt free.,ML,0.900,2026-05-19 05:00:09.39854+00
+628,TECHM,t,Dividend,Company has been maintaining a healthy dividend payout of 81.8%,ML,0.900,2026-05-19 05:00:09.39854+00
+629,TITAN,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+630,TITAN,f,Leverage,Borrowings have increased significantly in the recent year,ML,0.900,2026-05-19 05:00:09.39854+00
+631,TITAN,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00
+632,TORNTPHARM,t,Dividend,Company has been maintaining a healthy dividend payout of 64.4%,ML,0.900,2026-05-19 05:00:09.39854+00
+633,TORNTPHARM,t,Cash Flow,Strong cash conversion — OCF exceeds reported profits,ML,0.900,2026-05-19 05:00:09.39854+00
+634,TRENT,t,Profitability,Improving operating margins consistently for 3 years,ML,0.900,2026-05-19 05:00:09.39854+00
+635,TVSMOTOR,f,Leverage,Stock carries high debt — leverage levels require monitoring,ML,0.900,2026-05-19 05:00:09.39854+00
+636,TVSMOTOR,f,Earnings Quality,Earnings quality concern — reported profits exceed actual cash generation,ML,0.900,2026-05-19 05:00:09.39854+00

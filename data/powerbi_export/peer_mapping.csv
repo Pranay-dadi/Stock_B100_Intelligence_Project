@@ -1,0 +1,13 @@
+symbol,rank,peer_symbol,similarity_score,company_name,peer_name
+TCS,1,INFY,0.1812,Tata Consultancy Services Ltd,Infosys Ltd
+TCS,2,SBILIFE,-0.3273,Tata Consultancy Services Ltd,SBI Life Insurance Company Ltd
+TCS,3,HDFCBANK,-0.5665,Tata Consultancy Services Ltd,HDFC Bank Ltd
+HDFCBANK,1,SBILIFE,-0.2132,HDFC Bank Ltd,SBI Life Insurance Company Ltd
+HDFCBANK,2,TCS,-0.5665,HDFC Bank Ltd,Tata Consultancy Services Ltd
+HDFCBANK,3,INFY,-0.655,HDFC Bank Ltd,Infosys Ltd
+SBILIFE,1,HDFCBANK,-0.2132,SBI Life Insurance Company Ltd,HDFC Bank Ltd
+SBILIFE,2,INFY,-0.3191,SBI Life Insurance Company Ltd,Infosys Ltd
+SBILIFE,3,TCS,-0.3273,SBI Life Insurance Company Ltd,Tata Consultancy Services Ltd
+INFY,1,TCS,0.1812,Infosys Ltd,Tata Consultancy Services Ltd
+INFY,2,SBILIFE,-0.3191,Infosys Ltd,SBI Life Insurance Company Ltd
+INFY,3,HDFCBANK,-0.655,Infosys Ltd,HDFC Bank Ltd

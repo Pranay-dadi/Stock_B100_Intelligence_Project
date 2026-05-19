@@ -143,3 +143,5 @@ CACHES = {
         "LOCATION": os.getenv("REDIS_URL", "redis://localhost:6379/1"),
     }
 }
+
+from b100intel.celery_schedule import CELERY_BEAT_SCHEDULE

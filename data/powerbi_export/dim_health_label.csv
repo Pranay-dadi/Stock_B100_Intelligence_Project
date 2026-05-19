@@ -1,0 +1,6 @@
+label_id,label_name,min_score,max_score,color_hex
+1,EXCELLENT,80.00,100.00,#27AE60
+2,GOOD,60.00,79.00,#2ECC71
+3,AVERAGE,40.00,59.00,#F39C12
+4,WEAK,20.00,39.00,#E67E22
+5,POOR,0.00,19.00,#E74C3C
